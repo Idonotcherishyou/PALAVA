@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import Button from './ui/Button.jsx';
 import { useTweenedNumber } from '../hooks/useTweenedNumber.js';
+import { useWaitlist } from '../waitlist/WaitlistContext.jsx';
 import {
   SEND_CURRENCY, RECEIVE_CURRENCIES, DELIVERY_METHODS, LIMITS, DEFAULT_AMOUNT,
 } from '../data/corridor.js';
@@ -17,7 +18,7 @@ export default function TransferCalculator() {
   const [raw, setRaw] = useState(String(DEFAULT_AMOUNT));
   const [currencyCode, setCurrencyCode] = useState('LRD');
   const [methodId, setMethodId] = useState('mobile');
-  const [notice, setNotice] = useState(false);
+  const openWaitlist = useWaitlist();
 
   const currency = RECEIVE_CURRENCIES.find(c => c.code === currencyCode);
   const method = DELIVERY_METHODS.find(m => m.id === methodId);
@@ -42,7 +43,6 @@ export default function TransferCalculator() {
     // digits and one decimal point, max 2 decimals
     const v = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').replace(/(\.\d{2}).+/, '$1');
     setRaw(v);
-    setNotice(false);
   };
 
   return (
@@ -127,13 +127,11 @@ export default function TransferCalculator() {
         className="calc__cta"
         size="lg"
         disabled={!!error || !amount}
-        onClick={() => setNotice(true)}
+        onClick={() => openWaitlist('not-sure', 'calculator')}
       >Continue</Button>
 
-      <p className="calc__foot" role="status">
-        {notice
-          ? <span className="lime">Transfers aren’t live yet. This is a design preview — nothing has been sent.</span>
-          : 'Rates, fees and timings are illustrative and are not live quotes.'}
+      <p className="calc__foot">
+        Rates, fees and timings are illustrative and are not live quotes.
       </p>
       <p className="calc__promise">
         Palava will always show the full cost, including any margin built into the exchange rate, before you confirm.

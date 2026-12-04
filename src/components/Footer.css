@@ -65,7 +65,9 @@
   font-size: 0.625rem;
   letter-spacing: 0.1em;
 }
-.footer__disclaimer { max-width: 60ch; text-align: center; }
+.footer__disclaimer { max-width: 60ch; text-align: center; color: rgba(255, 255, 255, 0.78); }
+.footer__email { text-transform: none; letter-spacing: 0.04em; color: var(--c-white); transition: color var(--d-fast); }
+.footer__email:hover { color: var(--c-lime); }
 
 @media (max-width: 900px) {
   .footer__cta { grid-template-columns: 1fr; }

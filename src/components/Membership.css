@@ -147,7 +147,6 @@
 .tier--featured .tier__features li::before { background: var(--c-lime); }
 
 .tier__cta { width: 100%; }
-.tier__notice { margin-top: 14px; color: var(--c-lime); font-size: 0.625rem; letter-spacing: 0.08em; line-height: 1.5; }
 
 .membership__note {
   margin-top: clamp(32px, 4vw, 44px);

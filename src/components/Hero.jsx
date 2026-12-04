@@ -1,8 +1,10 @@
 import Button from './ui/Button.jsx';
 import TransferCalculator from './TransferCalculator.jsx';
+import { useWaitlist } from '../waitlist/WaitlistContext.jsx';
 import './Hero.css';
 
 export default function Hero() {
+  const openWaitlist = useWaitlist();
   return (
     <section className="hero" id="top">
       <div className="hero__aura" aria-hidden="true">
@@ -34,7 +36,7 @@ export default function Hero() {
               people who matter — launching from the United States to Liberia.
             </p>
             <div className="hero__actions">
-              <Button href="#send" size="lg">Send money</Button>
+              <Button size="lg" onClick={() => openWaitlist('not-sure', 'hero')}>Send money</Button>
               <Button href="#corridor" variant="text">See the corridor</Button>
             </div>
             <ul className="hero__stats">
