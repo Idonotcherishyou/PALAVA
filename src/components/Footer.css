@@ -1,6 +1,7 @@
 .footer {
   position: relative;
   overflow: hidden;
+  overflow: clip; /* unlike hidden, anchor jumps can't scroll it sideways */
   padding-top: var(--section-y);
   border-top: 1px solid var(--c-line);
 }
@@ -43,8 +44,9 @@
 .footer__about { display: flex; flex-direction: column; gap: 14px; max-width: 40ch; font-size: var(--t-small); line-height: 1.6; }
 .footer__col { display: flex; flex-direction: column; gap: 18px; }
 .footer__col ul { display: flex; flex-direction: column; gap: 10px; }
-.footer__col a { font-size: 0.9375rem; color: var(--c-white); opacity: 0.85; transition: opacity var(--d-fast), color var(--d-fast); }
-.footer__col a:hover { opacity: 1; color: var(--c-lime); }
+.footer__link { font-size: 0.9375rem; color: var(--c-white); opacity: 0.85; text-align: left; transition: opacity var(--d-fast), color var(--d-fast); }
+.footer__link:hover { opacity: 1; color: var(--c-lime); }
+.footer__about-sub { margin-top: 10px; }
 
 .footer__mark {
   display: flex;

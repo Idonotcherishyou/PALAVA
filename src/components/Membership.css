@@ -1,4 +1,7 @@
-.membership { overflow: hidden; }
+.membership {
+  overflow: hidden;
+  overflow: clip; /* unlike hidden, anchor jumps can't scroll it sideways */
+}
 .membership__aura {
   position: absolute;
   width: 60vw; aspect-ratio: 1;

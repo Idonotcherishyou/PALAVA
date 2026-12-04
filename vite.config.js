@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 
 /**
@@ -43,6 +44,18 @@ function devApi() {
   };
 }
 
+const page = path => fileURLToPath(new URL(path, import.meta.url));
+
 export default defineConfig({
   plugins: [react(), devApi()],
+  build: {
+    rollupOptions: {
+      // Each entry becomes its own page: /, /privacy/ and /terms/
+      input: {
+        main: page('./index.html'),
+        privacy: page('./privacy/index.html'),
+        terms: page('./terms/index.html'),
+      },
+    },
+  },
 });

@@ -67,7 +67,9 @@
   animation: sheet-in var(--d-slow) var(--ease-out) both;
   animation-delay: calc(var(--i) * 60ms + 80ms);
 }
-.nav__sheet li a {
+.nav__sheet li a, .nav__sheet li button {
+  width: 100%;
+  text-align: left;
   display: flex; align-items: baseline; gap: 18px;
   padding: 20px 0;
   font-size: clamp(2.25rem, 11vw, 3.5rem);

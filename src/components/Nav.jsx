@@ -43,7 +43,7 @@ export default function Nav() {
         </nav>
 
         <div className="nav__actions">
-          <a href="#signin" className="nav__link nav__signin">Sign in</a>
+          <button type="button" className="nav__link nav__signin" onClick={() => openWaitlist('not-sure', 'nav-signin')}>Sign in</button>
           <Button size="sm" className="nav__cta" onClick={() => openWaitlist('not-sure', 'nav')}>Send money</Button>
           <button
             className="nav__toggle"
@@ -61,13 +61,19 @@ export default function Nav() {
         <div className="container nav__sheet-inner">
           <p className="mono dim">Menu</p>
           <ul>
-            {[...LINKS, { label: 'Sign in', href: '#signin' }].map((l, i) => (
+            {LINKS.map((l, i) => (
               <li key={l.href} style={{ '--i': i }}>
                 <a href={l.href} onClick={close}>
                   <span className="mono lime">0{i + 1}</span>{l.label}
                 </a>
               </li>
             ))}
+            {/* Accounts don't exist yet, so "Sign in" opens the waitlist */}
+            <li style={{ '--i': LINKS.length }}>
+              <button type="button" onClick={() => { close(); openWaitlist('not-sure', 'mobile-signin'); }}>
+                <span className="mono lime">0{LINKS.length + 1}</span>Sign in
+              </button>
+            </li>
           </ul>
           <Button size="lg" onClick={() => { close(); openWaitlist('not-sure', 'mobile-menu'); }}>Send money</Button>
         </div>

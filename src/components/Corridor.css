@@ -1,4 +1,7 @@
-.corridor { overflow: hidden; }
+.corridor {
+  overflow: hidden;
+  overflow: clip; /* unlike hidden, anchor jumps can't scroll it sideways */
+}
 .corridor__aura {
   position: absolute;
   width: 70vw; aspect-ratio: 1;

@@ -3,6 +3,7 @@
   padding-top: clamp(120px, 14vw, 180px);
   padding-bottom: clamp(80px, 10vw, 140px);
   overflow: hidden;
+  overflow: clip; /* unlike hidden, anchor jumps can't scroll it sideways */
 }
 
 /* ---- Ambient ultraviolet light ---- */
