@@ -13,7 +13,14 @@ const sections = [
     body: [
       'Only what you give us when you join the waitlist: your email address, your first name if you choose to add it, and which plan interests you.',
       'We also note when you signed up and which button you used to open the form. We never ask for bank details, card numbers, ID documents or any other financial or identity information.',
-      'To stop spam, our server briefly uses your IP address to limit repeated sign-ups. It isn’t saved with your sign-up and is discarded automatically within an hour.',
+      'To stop spam, our server briefly uses your IP address to limit repeated sign-ups and survey responses. It isn’t saved with them and is discarded automatically within an hour.',
+    ],
+  },
+  {
+    heading: 'The survey',
+    body: [
+      'Our short survey is optional and anonymous. We save your answers and any comment you write, with the time you sent them — but not your name, email address or IP address, so responses can’t be linked to you or your sign-up.',
+      'It asks about how you send money today, never for bank details, card numbers or ID. Please don’t include personal details in the comment box.',
     ],
   },
   {
@@ -26,7 +33,7 @@ const sections = [
   {
     heading: 'How we use it',
     body: [
-      'Your waitlist details are used only to contact you about Palava: a welcome email when you join, an invitation to an optional short survey, and news about our launch. Nothing else.',
+      'Your waitlist details are used only to contact you about Palava: a welcome email when you join, an invitation to our optional survey, and news about our launch. Nothing else.',
       'Every email has an unsubscribe link. Using it removes you from the waitlist straight away.',
     ],
   },

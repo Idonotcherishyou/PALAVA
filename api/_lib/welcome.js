@@ -7,7 +7,8 @@
 //                   domain is verified in Resend, leave it unset to use
 //                   onboarding@resend.dev (which only delivers to your own
 //                   Resend account's email address).
-//   SURVEY_URL      link for the "Take the 2-minute survey" button
+//   SURVEY_URL      optional; the survey button links to Palava's own
+//                   /survey/ page unless this points somewhere else
 //   SITE_URL        optional; otherwise Vercel's production domain is used
 // ---------------------------------------------------------------------------
 
@@ -68,7 +69,8 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => (
 export function renderWelcome({ email, firstName }) {
   const values = {
     first_name: firstName?.trim() || 'there',
-    survey_link: process.env.SURVEY_URL || `${siteUrl()}/`,
+    // Palava's own survey page unless SURVEY_URL points somewhere else
+    survey_link: process.env.SURVEY_URL || `${siteUrl()}/survey/?from=email`,
     unsubscribe_link: unsubscribeUrl(email),
     logo_url: `${siteUrl()}/palava-email-logo.png`,
   };
@@ -86,7 +88,6 @@ export async function sendWelcomeEmail({ email, firstName }) {
     console.log('[welcome] RESEND_API_KEY not set, skipping welcome email');
     return;
   }
-  if (!process.env.SURVEY_URL) console.warn('[welcome] SURVEY_URL not set, survey button links to the homepage');
 
   const resend = new Resend(apiKey);
   const unsubscribe = unsubscribeUrl(email);
