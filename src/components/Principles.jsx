@@ -18,8 +18,8 @@ const PRINCIPLES = [
   {
     n: '03',
     title: 'Security',
-    text: 'Designed from day one around the protections people should expect when trusting someone with their money.',
-    points: ['Encryption in transit and at rest', 'Multi-factor sign-in', 'Monitoring for unusual activity'],
+    text: 'Palava is being designed from day one around the protections people should expect when trusting someone with their money.',
+    points: ['Planned: Encryption in transit and at rest', 'Planned: Multi-factor sign-in', 'Planned: Monitoring for unusual activity'],
   },
 ];
 
@@ -46,6 +46,10 @@ export default function Principles() {
             </Reveal>
           ))}
         </ol>
+
+        <p className="principles__note mono">
+          Prototype · Palava is not yet live. Features described on this page are planned and not yet available.
+        </p>
       </div>
     </section>
   );

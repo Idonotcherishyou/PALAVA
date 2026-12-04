@@ -41,7 +41,7 @@ export const MEMBERSHIP_TIERS = [
     price: 49.99,
     blurb: 'For families and businesses moving more.',
     features: [
-      'Unlimited fee-free transfers',
+      '15 fee-free transfers each month',
       'Preferred exchange pricing',
       'Highest sending limits',
       'Shared family recipients',

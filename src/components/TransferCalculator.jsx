@@ -119,7 +119,7 @@ export default function TransferCalculator() {
       {/* Breakdown */}
       <dl className="calc__breakdown">
         <div><dt>Transfer fee</dt><dd className="tabular">${money(quote.fee)}</dd></div>
-        <div><dt>Exchange markup</dt><dd className="lime">None shown</dd></div>
+        <div><dt>Exchange rate margin</dt><dd>Included in rate shown</dd></div>
         <div className="calc__total"><dt>Total to pay</dt><dd className="tabular">${money(quote.total)}</dd></div>
       </dl>
 
@@ -134,6 +134,9 @@ export default function TransferCalculator() {
         {notice
           ? <span className="lime">Transfers aren’t live yet. This is a design preview — nothing has been sent.</span>
           : 'Rates, fees and timings are illustrative and are not live quotes.'}
+      </p>
+      <p className="calc__promise">
+        Palava will always show the full cost, including any margin built into the exchange rate, before you confirm.
       </p>
     </div>
   );

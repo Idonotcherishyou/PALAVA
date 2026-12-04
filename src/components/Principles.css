@@ -63,6 +63,13 @@
 .principle__points { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; color: var(--c-gray); letter-spacing: 0.08em; }
 .principle__points li::before { content: '+ '; color: var(--c-lime); }
 
+.principles__note {
+  margin-top: clamp(32px, 4vw, 44px);
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
 @media (max-width: 1000px) {
   .principle { grid-template-columns: auto 1fr; gap: 16px 28px; }
   .principle__n { grid-row: span 3; }

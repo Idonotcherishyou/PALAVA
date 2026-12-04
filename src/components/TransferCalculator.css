@@ -141,6 +141,14 @@
 .calc__cta:disabled::before { display: none; }
 
 .calc__foot { margin-top: 14px; font-size: 0.75rem; color: var(--c-gray); line-height: 1.5; min-height: 2.3em; }
+.calc__promise {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-line);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--c-gray);
+}
 
 @media (max-width: 480px) {
   .calc { padding: 22px 18px; }

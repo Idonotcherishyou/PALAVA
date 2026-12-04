@@ -13,7 +13,7 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__meta mono">
-          <span>International transfers</span>
+          <span><span className="lime">Prototype</span> · Not yet live</span>
           <span className="hero__coords dim">40.71° N &nbsp;→&nbsp; 6.30° N</span>
         </div>
 
