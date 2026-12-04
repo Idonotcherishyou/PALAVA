@@ -1,18 +1,18 @@
-import { useState } from 'react';
 import Eyebrow from './ui/Eyebrow.jsx';
 import Reveal from './ui/Reveal.jsx';
 import Button from './ui/Button.jsx';
 import { MEMBERSHIP_TIERS } from '../data/membership.js';
+import { useWaitlist } from '../waitlist/WaitlistContext.jsx';
 import './Membership.css';
 
 const formatPrice = p => (p === 0 ? '0' : p.toFixed(2));
 
 /**
- * Membership tiers. Prototype only — the buttons show a notice,
- * nothing subscribes, bills or stores anything.
+ * Membership tiers. Prototype only — the buttons open the waitlist,
+ * which only records interest. Nothing subscribes or bills.
  */
 export default function Membership() {
-  const [picked, setPicked] = useState(null);
+  const openWaitlist = useWaitlist();
 
   return (
     <section className="section membership" id="membership" aria-labelledby="membership-title">
@@ -57,15 +57,9 @@ export default function Membership() {
               <Button
                 className="tier__cta"
                 variant={t.recommended ? 'primary' : 'ghost'}
-                onClick={() => setPicked(t.id)}
+                onClick={() => openWaitlist(t.id, `membership-${t.id}`)}
                 aria-describedby="membership-note"
               >{t.cta}</Button>
-
-              {picked === t.id && (
-                <p className="tier__notice mono" role="status">
-                  Prototype only — no subscription has been created.
-                </p>
-              )}
             </Reveal>
           ))}
         </ul>

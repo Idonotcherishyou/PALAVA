@@ -161,3 +161,6 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 >>>>>>> d7184f00f50f2e30dff70077e77be2ff1a1dc691
+
+# Vercel CLI project link
+.vercel

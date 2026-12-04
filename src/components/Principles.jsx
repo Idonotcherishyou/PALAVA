@@ -6,7 +6,7 @@ const PRINCIPLES = [
   {
     n: '01',
     title: 'Transparency',
-    text: 'The rate, the fee and the exact amount your family receives — shown before you commit. Nothing tucked into the exchange rate.',
+    text: 'The rate, the fee and the exact amount your family receives — shown before you commit. Any margin in the exchange rate is shown clearly, never hidden.',
     points: ['Fee shown up front', 'Recipient amount locked in the quote', 'Plain-language receipts'],
   },
   {

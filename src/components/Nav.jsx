@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Wordmark from './Wordmark.jsx';
 import Button from './ui/Button.jsx';
+import { useWaitlist } from '../waitlist/WaitlistContext.jsx';
 import './Nav.css';
 
 const LINKS = [
@@ -13,6 +14,7 @@ const LINKS = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const openWaitlist = useWaitlist();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,7 +44,7 @@ export default function Nav() {
 
         <div className="nav__actions">
           <a href="#signin" className="nav__link nav__signin">Sign in</a>
-          <Button href="#send" size="sm" className="nav__cta">Send money</Button>
+          <Button size="sm" className="nav__cta" onClick={() => openWaitlist('not-sure', 'nav')}>Send money</Button>
           <button
             className="nav__toggle"
             aria-expanded={open}
@@ -67,7 +69,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <Button href="#send" size="lg" onClick={close}>Send money</Button>
+          <Button size="lg" onClick={() => { close(); openWaitlist('not-sure', 'mobile-menu'); }}>Send money</Button>
         </div>
       </div>
     </header>

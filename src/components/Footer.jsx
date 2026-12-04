@@ -1,6 +1,7 @@
 import Wordmark from './Wordmark.jsx';
 import Button from './ui/Button.jsx';
 import Reveal from './ui/Reveal.jsx';
+import { useWaitlist } from '../waitlist/WaitlistContext.jsx';
 import './Footer.css';
 
 const COLUMNS = [
@@ -10,6 +11,7 @@ const COLUMNS = [
 ];
 
 export default function Footer() {
+  const openWaitlist = useWaitlist();
   return (
     <footer className="footer">
       <div className="footer__aura" aria-hidden="true" />
@@ -22,7 +24,7 @@ export default function Footer() {
           </Reveal>
           <Reveal delay={120} className="footer__cta-side">
             <p className="dim">Join early access and be first to send when the US → Liberia corridor opens.</p>
-            <Button href="#send" size="lg">Send money</Button>
+            <Button size="lg" onClick={() => openWaitlist('not-sure', 'footer')}>Send money</Button>
           </Reveal>
         </div>
 
@@ -45,12 +47,11 @@ export default function Footer() {
         <div className="footer__mark" aria-hidden="true"><Wordmark size="xl" /></div>
 
         <div className="footer__legal mono">
-          <p>© {new Date().getFullYear()} PALAVA</p>
+          <p>© 2026 Palava</p>
           <p className="footer__disclaimer">
-            PALAVA is in development and does not yet provide money-transfer services.
-            All rates, fees and timings shown are illustrative only.
+            Palava is a prototype and is not a licensed money transmitter. No money can be sent through this site.
           </p>
-          <p>United States ↔ Liberia</p>
+          <a className="footer__email" href="mailto:palavasupport@gmail.com">palavasupport@gmail.com</a>
         </div>
       </div>
     </footer>
