@@ -6,7 +6,7 @@ import './Footer.css';
 
 // Paths are absolute so the footer works on the Privacy and Terms pages too.
 const COLUMNS = [
-  { title: 'Product', links: [{ label: 'Send money', waitlist: true }] },
+  { title: 'Product', links: [{ label: 'Send money', waitlist: true }, { label: 'Try Susu', href: '/susu' }] },
   { title: 'Company', links: [
     { label: 'About', href: '/#about' },
     { label: 'Contact', href: 'mailto:palavasupport@gmail.com' },

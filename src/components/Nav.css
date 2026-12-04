@@ -93,3 +93,7 @@
 @media (max-width: 420px) {
   .nav__cta { display: none; }
 }
+
+/* "Try Susu" — the demo page, set apart in acid lime */
+.nav__link--new { color: var(--c-lime); }
+.nav__link--new::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--c-lime); vertical-align: 0.1em; }

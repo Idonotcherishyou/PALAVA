@@ -71,12 +71,13 @@ export default defineConfig({
   plugins: [react(), devApi(), siteUrl()],
   build: {
     rollupOptions: {
-      // Each entry becomes its own page: /, /privacy/, /terms/ and /survey/
+      // Each entry becomes its own page: /, /privacy/, /terms/, /survey/ and /susu/
       input: {
         main: page('./index.html'),
         privacy: page('./privacy/index.html'),
         terms: page('./terms/index.html'),
         survey: page('./survey/index.html'),
+        susu: page('./susu/index.html'),
       },
     },
   },

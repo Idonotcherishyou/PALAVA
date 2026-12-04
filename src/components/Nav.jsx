@@ -9,6 +9,7 @@ const LINKS = [
   { label: 'Membership', href: '#membership' },
   { label: 'Corridor', href: '#corridor' },
   { label: 'Principles', href: '#principles' },
+  { label: 'Try Susu', href: '/susu', highlight: true }, // demo page
 ];
 
 export default function Nav() {
@@ -39,7 +40,7 @@ export default function Nav() {
         <a href="#top" className="nav__brand" onClick={close}><Wordmark /></a>
 
         <nav className="nav__links" aria-label="Primary">
-          {LINKS.map(l => <a key={l.href} href={l.href} className="nav__link">{l.label}</a>)}
+          {LINKS.map(l => <a key={l.href} href={l.href} className={`nav__link ${l.highlight ? 'nav__link--new' : ''}`}>{l.label}</a>)}
         </nav>
 
         <div className="nav__actions">

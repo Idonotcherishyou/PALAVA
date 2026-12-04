@@ -14,7 +14,7 @@ const EVENTS = new Set([
   // Buttons that open the waitlist
   'hero', 'nav', 'nav-signin', 'mobile-menu', 'mobile-signin', 'calculator',
   'membership-standard', 'membership-plus', 'membership-premium',
-  'footer', 'footer-link',
+  'footer', 'footer-link', 'susu',
   // Sharing from the thank-you screen
   'share-whatsapp', 'share-copy',
 ]);
