@@ -44,10 +44,26 @@ function devApi() {
   };
 }
 
+/**
+ * Link previews need the site's full address (https://…) in their tags.
+ * On Vercel this is the production domain, which Vercel provides at build
+ * time — so adding a custom domain later updates the tags automatically.
+ * Set SITE_URL in Vercel's environment variables to override it.
+ */
+function siteUrl() {
+  const url = process.env.SITE_URL
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+    || 'http://localhost:5173';
+  return {
+    name: 'palava-site-url',
+    transformIndexHtml: html => html.replaceAll('__SITE_URL__', url.replace(/\/$/, '')),
+  };
+}
+
 const page = path => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig({
-  plugins: [react(), devApi()],
+  plugins: [react(), devApi(), siteUrl()],
   build: {
     rollupOptions: {
       // Each entry becomes its own page: /, /privacy/ and /terms/

@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import Wordmark from '../components/Wordmark.jsx';
 import Footer from '../components/Footer.jsx';
 import Eyebrow from '../components/ui/Eyebrow.jsx';
@@ -39,6 +40,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections }) 
       </main>
 
       <Footer />
+      <Analytics />
     </>
   );
 }

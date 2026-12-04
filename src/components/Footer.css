@@ -55,7 +55,10 @@
   margin-inline: -0.02em;
   user-select: none;
 }
-.footer__mark .wordmark { background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,0.15)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Gradient is set on each part of the word, not the whole wordmark: Safari
+   skips text-clipped gradients on positioned children (the final "A"),
+   which left that letter invisible on iPhone. */
+.footer__mark .wordmark > span { background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,0.15)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .footer__legal {
   display: flex;

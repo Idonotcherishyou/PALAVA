@@ -2,12 +2,18 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Button from '../components/ui/Button.jsx';
 import { MEMBERSHIP_TIERS } from '../data/membership.js';
+import { track } from '../lib/track.js';
 import './WaitlistModal.css';
 
 const PLAN_OPTIONS = [
   ...MEMBERSHIP_TIERS.map(t => ({ id: t.id, label: t.name, note: t.price === 0 ? '$0' : `$${t.price.toFixed(2)}` })),
   { id: 'not-sure', label: 'Not sure', note: 'Decide later' },
 ];
+
+// Shared from the thank-you screen. Says plainly that Palava isn't live yet.
+const shareUrl = () => `${window.location.origin}/`;
+const shareMessage = () =>
+  `I just joined the waitlist for Palava, a new way to send money home to Liberia. It's not live yet, but you can join the waitlist here: ${shareUrl()}`;
 
 /**
  * Waitlist sign-up. Collects email (required), first name (optional) and plan
@@ -20,6 +26,18 @@ export default function WaitlistModal({ plan, source, onClose }) {
   const [form, setForm] = useState({ email: '', firstName: '', plan, company: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const copyLink = async () => {
+    track('share-copy');
+    try {
+      await navigator.clipboard.writeText(shareUrl());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.prompt('Copy this link:', shareUrl());
+    }
+  };
 
   // Lock page scroll, focus the email field, restore focus on close
   useEffect(() => {
@@ -92,6 +110,28 @@ export default function WaitlistModal({ plan, source, onClose }) {
               We’ll email <strong>{form.email.trim()}</strong> when Palava launches on the
               US → Liberia corridor.
             </p>
+
+            <div className="wl__share">
+              <p className="mono dim">Know someone who sends money home?</p>
+              <div className="wl__share-row">
+                <a
+                  className="wl__share-btn wl__share-btn--wa"
+                  href={`https://wa.me/?text=${encodeURIComponent(shareMessage())}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('share-whatsapp')}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+                    <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/>
+                  </svg>
+                  Share on WhatsApp
+                </a>
+                <button type="button" className="wl__share-btn" onClick={copyLink} aria-live="polite">
+                  {copied ? 'Link copied ✓' : 'Copy link'}
+                </button>
+              </div>
+            </div>
+
             <Button size="lg" onClick={onClose} arrow={false} className="wl__submit">Done</Button>
           </div>
         ) : (

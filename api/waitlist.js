@@ -15,36 +15,13 @@
 // in memory only (lost on restart) so the form can be tested.
 // ---------------------------------------------------------------------------
 
+import { json, redis, redisConfig } from './_lib/redis.js';
+
 const PLANS = ['standard', 'plus', 'premium', 'not-sure'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_LIMIT = 20; // sign-ups per IP per hour
 
 const devMemory = new Map();
-
-const json = (status, body) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
-
-function redisConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url: url.replace(/\/$/, ''), token } : null;
-}
-
-async function redis(cfg, commands) {
-  const res = await fetch(`${cfg.url}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commands),
-  });
-  if (!res.ok) throw new Error(`Upstash responded ${res.status}`);
-  const out = await res.json();
-  const failed = out.find(r => r.error);
-  if (failed) throw new Error(`Upstash error: ${failed.error}`);
-  return out.map(r => r.result);
-}
 
 export async function POST(request) {
   let data;

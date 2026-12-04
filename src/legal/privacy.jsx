@@ -17,8 +17,15 @@ const sections = [
     ],
   },
   {
+    heading: 'Visit statistics',
+    body: [
+      'To understand how the site is used, we count visits with Vercel Web Analytics. It uses no cookies and doesn’t identify you — we only see totals, such as how many people visited, which pages they viewed, the type of device and the country they visited from.',
+      'We also keep anonymous counts of which buttons are clicked, for example how many people chose the Plus plan or shared the site on WhatsApp. These are running totals only and aren’t linked to you or your sign-up.',
+    ],
+  },
+  {
     heading: 'How we use it',
-    body: ['Only to contact you about Palava’s launch. Nothing else.'],
+    body: ['Your waitlist details are used only to contact you about Palava’s launch. Nothing else.'],
   },
   {
     heading: 'Who sees it',
