@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 
@@ -11,6 +11,11 @@ function devApi() {
   return {
     name: 'palava-dev-api',
     configureServer(server) {
+      // Make keys from a private .env.local file (never committed) available
+      // to the /api code locally, e.g. RESEND_API_KEY for testing emails.
+      const env = loadEnv(server.config.mode, server.config.root, '');
+      for (const [key, value] of Object.entries(env)) process.env[key] ??= value;
+
       server.middlewares.use(async (req, res, next) => {
         const match = req.url && req.url.match(/^\/api\/([\w-]+)/);
         if (!match) return next();

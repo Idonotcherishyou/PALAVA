@@ -25,18 +25,21 @@ const sections = [
   },
   {
     heading: 'How we use it',
-    body: ['Your waitlist details are used only to contact you about Palava’s launch. Nothing else.'],
+    body: [
+      'Your waitlist details are used only to contact you about Palava: a welcome email when you join, an invitation to an optional short survey, and news about our launch. Nothing else.',
+      'Every email has an unsubscribe link. Using it removes you from the waitlist straight away.',
+    ],
   },
   {
     heading: 'Who sees it',
     body: [
       'We don’t sell your information or share it with anyone.',
-      'It’s stored with the services that run this website — Vercel, which hosts the site, and Upstash, which provides the database — and they hold it only on our behalf.',
+      'It’s stored with the services that run this website — Vercel, which hosts the site, and Upstash, which provides the database — and our emails are sent through Resend. They handle it only on our behalf.',
     ],
   },
   {
     heading: 'Removing your details',
-    body: [<>Email {email} and ask to be removed. We’ll delete your details from the waitlist.</>],
+    body: [<>Use the unsubscribe link in any of our emails, or email {email} and ask to be removed. We’ll delete your details from the waitlist.</>],
   },
   {
     heading: 'Questions',
