@@ -1,0 +1,48 @@
+.btn {
+  --h: 56px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  height: var(--h);
+  padding: 0 22px 0 26px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 112;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--d-med) var(--ease-out), border-color var(--d-med) var(--ease-out), box-shadow var(--d-med) var(--ease-out);
+}
+.btn--sm { --h: 42px; padding: 0 16px 0 18px; gap: 18px; font-size: 0.75rem; }
+.btn--lg { --h: 68px; padding: 0 26px 0 32px; font-size: 0.875rem; }
+
+.btn__arrow { display: grid; place-items: center; transition: transform var(--d-med) var(--ease-out); }
+.btn:hover .btn__arrow { transform: translate(3px, -3px); }
+
+/* Primary — the acid-lime action. A white wipe slides through on hover. */
+.btn--primary { background: var(--c-lime); color: var(--c-black); }
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-white);
+  transform: translateX(-101%);
+  transition: transform var(--d-med) var(--ease-out);
+}
+.btn--primary:hover::before { transform: none; }
+.btn--primary:hover { box-shadow: 0 0 0 1px var(--c-lime), 0 18px 60px -18px rgba(200, 255, 0, 0.6); }
+
+/* Ghost — hairline outline */
+.btn--ghost { border: 1px solid var(--c-line-strong); color: var(--c-white); }
+.btn--ghost:hover { border-color: var(--c-white); }
+
+/* Text — bare link with arrow */
+.btn--text { height: auto; padding: 0; gap: 12px; color: var(--c-white); }
+.btn--text .btn__label { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--d-med) var(--ease-out); padding-bottom: 3px; }
+.btn--text:hover .btn__label { background-size: 100% 1px; }

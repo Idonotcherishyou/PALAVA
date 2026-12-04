@@ -1,0 +1,51 @@
+/* ==========================================================================
+   PALAVA design tokens
+   The single source of truth for colour, type, space and motion.
+   Change a value here and it changes everywhere.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: core palette ---- */
+  --c-black: #080808;
+  --c-white: #ffffff;
+  --c-lime: #c8ff00;     /* accent — use sparingly: CTAs, focus, key figures */
+  --c-violet: #8b2bff;   /* atmosphere — glows, gradients, depth */
+  --c-gray: #a0a0a0;     /* supporting text */
+
+  /* ---- Colour: derived ---- */
+  --c-ink-1: #0e0e10;                 /* raised surface */
+  --c-ink-2: #141416;                 /* raised surface, hover */
+  --c-line: rgba(255, 255, 255, 0.1); /* hairlines */
+  --c-line-strong: rgba(255, 255, 255, 0.22);
+  --c-text-dim: rgba(255, 255, 255, 0.56);
+  --c-violet-glow: rgba(139, 43, 255, 0.55);
+  --c-lime-soft: rgba(200, 255, 0, 0.12);
+
+  /* ---- Type families ---- */
+  --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Type scale (fluid) ---- */
+  --t-mega: clamp(4.25rem, 17.5vw, 17rem);   /* hero headline */
+  --t-display: clamp(3rem, 9vw, 8.5rem);     /* section statements */
+  --t-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --t-h3: clamp(1.5rem, 2.4vw, 2.125rem);
+  --t-lede: clamp(1.125rem, 1.5vw, 1.375rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.6875rem;                       /* mono labels */
+
+  /* ---- Layout ---- */
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1520px;
+  --section-y: clamp(96px, 14vw, 200px);
+  --radius: 2px; /* deliberately near-square: editorial, not "app card" */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-fast: 180ms;
+  --d-med: 420ms;
+  --d-slow: 900ms;
+}

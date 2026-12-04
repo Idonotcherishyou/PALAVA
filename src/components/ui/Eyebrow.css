@@ -1,0 +1,8 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--c-gray);
+}
+.eyebrow__index { color: var(--c-lime); }
+.eyebrow__rule { width: 32px; height: 1px; background: var(--c-line-strong); }

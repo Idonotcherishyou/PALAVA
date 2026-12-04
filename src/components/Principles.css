@@ -1,0 +1,73 @@
+.principles__head {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+.principles__title {
+  max-width: 12ch;
+  font-size: var(--t-h2);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 85;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.principles__title .serif { text-transform: none; font-size: 1.12em; color: var(--c-lime); }
+
+.principles__list { border-top: 1px solid var(--c-line-strong); }
+
+.principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 1.1fr) 1.4fr 2fr 1.4fr;
+  gap: 32px;
+  align-items: start;
+  padding-block: clamp(32px, 4vw, 52px);
+  border-bottom: 1px solid var(--c-line);
+}
+/* Lime rule draws across on hover */
+.principle::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100%; height: 1px;
+  background: var(--c-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease-out);
+}
+.principle:hover::after { transform: scaleX(1); }
+
+.principle__n {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  font-weight: 200;
+  font-variation-settings: 'wdth' 62;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  transition: color var(--d-med), -webkit-text-stroke-color var(--d-med);
+}
+.principle:hover .principle__n { color: var(--c-violet); -webkit-text-stroke-color: var(--c-violet); }
+
+.principle__title {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 110;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  padding-top: 6px;
+}
+.principle__text { color: var(--c-text-dim); font-size: 1.0625rem; line-height: 1.6; max-width: 46ch; padding-top: 8px; }
+.principle__points { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; color: var(--c-gray); letter-spacing: 0.08em; }
+.principle__points li::before { content: '+ '; color: var(--c-lime); }
+
+@media (max-width: 1000px) {
+  .principle { grid-template-columns: auto 1fr; gap: 16px 28px; }
+  .principle__n { grid-row: span 3; }
+}
+@media (max-width: 600px) {
+  .principle { grid-template-columns: 1fr; }
+  .principle__n { grid-row: auto; font-size: 4rem; }
+}

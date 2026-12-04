@@ -1,0 +1,22 @@
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--c-white);
+}
+.wordmark--md { font-size: 1.25rem; }
+.wordmark--xl { font-size: clamp(3.5rem, 16.5vw, 19rem); letter-spacing: -0.05em; padding-right: 0.3em; line-height: 0.8; }
+
+.wordmark__last { position: relative; }
+.wordmark__signal {
+  position: absolute;
+  right: -0.32em;
+  bottom: 0.02em;
+  width: 0.22em;
+  height: 0.22em;
+  background: var(--c-lime);
+}
