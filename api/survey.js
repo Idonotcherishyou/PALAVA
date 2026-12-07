@@ -3,12 +3,15 @@
 //
 // Responses go into an Upstash Redis list called "survey:responses", one JSON
 // entry per response, newest last. No name, email or IP address is stored —
-// only the answers, an optional comment, and the time.
-// Only answer ids listed in src/data/survey.js are accepted.
+// only where the person lives ("us" or "liberia"), their answers, an optional
+// comment, and the time.
+// The "location" answer picks the question list (US senders or Liberia
+// receivers); only answer ids listed for that path in src/data/survey.js
+// are accepted.
 // ---------------------------------------------------------------------------
 
 import { json, redis, redisConfig } from './_lib/redis.js';
-import { SURVEY_QUESTIONS, COMMENTS_MAX } from '../src/data/survey.js';
+import { LOCATION_QUESTION, SURVEY_PATHS, COMMENTS_MAX } from '../src/data/survey.js';
 
 const RATE_LIMIT = 10; // responses per IP per hour
 const devResponses = [];
@@ -24,9 +27,14 @@ export async function POST(request) {
   // Honeypot: real visitors never fill the hidden "company" field
   if (data.company) return json(200, { ok: true });
 
-  // Keep only known answers; reject if a required question is unanswered
+  // Where they live decides which questions apply
+  const location = data.answers?.[LOCATION_QUESTION.id];
+  const questions = LOCATION_QUESTION.options.some(o => o.id === location) ? SURVEY_PATHS[location] : null;
+  if (!questions) return json(400, { error: 'Please tell us where you live.' });
+
+  // Keep only known answers for that path; reject if a required one is unanswered
   const answers = {};
-  for (const q of SURVEY_QUESTIONS) {
+  for (const q of questions) {
     const allowed = new Set(q.options.map(o => o.id));
     const raw = data.answers?.[q.id];
     const value = q.type === 'multi'
@@ -39,6 +47,7 @@ export async function POST(request) {
   }
 
   const response = {
+    location,
     answers,
     comments: String(data.comments ?? '').trim().slice(0, COMMENTS_MAX),
     source: data.source === 'email' ? 'email' : 'direct',

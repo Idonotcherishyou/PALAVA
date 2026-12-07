@@ -20,7 +20,7 @@ const sections = [
     heading: 'The survey',
     body: [
       'Our short survey is optional and anonymous. We save your answers and any comment you write, with the time you sent them — but not your name, email address or IP address, so responses can’t be linked to you or your sign-up.',
-      'It asks about how you send money today, never for bank details, card numbers or ID. Please don’t include personal details in the comment box.',
+      'It asks where you live (the United States or Liberia) and how you send or receive money today — never for bank details, card numbers or ID. Please don’t include personal details in the comment box.',
     ],
   },
   {

@@ -65,10 +65,29 @@ function siteUrl() {
   };
 }
 
+/**
+ * Local development only: Vercel serves /susu, /survey, /privacy and /terms
+ * without a trailing slash, but Vite's dev server would show the homepage
+ * instead. This adds the slash so local addresses match the live site.
+ */
+const PAGES = ['privacy', 'terms', 'survey', 'susu'];
+function devPageSlash() {
+  return {
+    name: 'palava-dev-page-slash',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [path, query] = (req.url || '').split('?');
+        if (PAGES.includes(path.slice(1))) req.url = `${path}/${query ? `?${query}` : ''}`;
+        next();
+      });
+    },
+  };
+}
+
 const page = path => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig({
-  plugins: [react(), devApi(), siteUrl()],
+  plugins: [react(), devApi(), devPageSlash(), siteUrl()],
   build: {
     rollupOptions: {
       // Each entry becomes its own page: /, /privacy/, /terms/, /survey/ and /susu/

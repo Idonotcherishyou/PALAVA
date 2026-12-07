@@ -95,6 +95,128 @@
 .survey__done { display: flex; flex-direction: column; align-items: flex-start; }
 .survey__done-text { max-width: 46ch; margin: 28px 0 40px; color: var(--c-text-dim); font-size: 1.0625rem; line-height: 1.65; }
 
+
+/* ---- Screen 1: where do you live? ---- */
+.survey-start { display: flex; flex-direction: column; }
+.survey-start__title { max-width: 12ch; }
+.survey-start__choices {
+  display: grid;
+  grid-template-columns: 1fr; /* stacked on phones */
+  gap: 14px;
+  margin-top: clamp(36px, 6vw, 64px);
+}
+.survey-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'flag label arrow' 'flag sub arrow';
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 6px;
+  width: 100%;
+  min-height: 132px;
+  padding: 26px 22px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  background: radial-gradient(120% 140% at 100% 0%, rgba(139, 43, 255, 0.24), transparent 55%), #0d0d0d;
+  color: var(--c-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--d-fast), transform var(--d-fast), box-shadow var(--d-fast);
+}
+.survey-choice::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--c-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.survey-choice:hover, .survey-choice:focus-visible {
+  border-color: var(--c-lime);
+  box-shadow: 0 0 0 1px var(--c-lime), 0 18px 50px -20px rgba(139, 43, 255, 0.7);
+  outline: 0;
+}
+.survey-choice:hover::before, .survey-choice:focus-visible::before { transform: scaleX(1); }
+.survey-choice:active { transform: scale(0.99); }
+
+.survey-choice .survey-flag { grid-area: flag; }
+.survey-choice__label {
+  grid-area: label;
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 850;
+  font-variation-settings: 'wdth' 80;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.survey-choice__sub { grid-area: sub; color: var(--c-gray); font-size: 0.6875rem; letter-spacing: 0.1em; }
+.survey-choice__arrow {
+  grid-area: arrow;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--c-lime);
+  color: var(--c-black);
+  font-size: 1.25rem;
+  font-weight: 700;
+  transition: transform var(--d-fast);
+}
+.survey-choice:hover .survey-choice__arrow { transform: translateX(4px); }
+
+.survey-flag {
+  display: block;
+  width: 54px;
+  height: 36px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.survey-flag--small { width: 21px; height: 14px; }
+
+/* ---- Screen 2: chosen path ---- */
+.survey-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(139, 43, 255, 0.5);
+  background: rgba(139, 43, 255, 0.12);
+}
+.survey-path__badge { display: inline-flex; align-items: center; gap: 10px; color: var(--c-white); font-size: 0.75rem; letter-spacing: 0.1em; }
+.survey-path__change {
+  min-height: 40px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--c-lime);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.survey-path__change:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 700px) {
+  .survey-start__choices { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .survey-choice {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'flag arrow' 'label label' 'sub sub';
+    align-items: start;
+    row-gap: 14px;
+    min-height: 260px;
+    padding: 32px;
+  }
+  .survey-choice .survey-flag { width: 72px; height: 48px; }
+  .survey-choice__label { margin-top: auto; align-self: end; padding-top: 40px; }
+}
+
 @media (max-width: 700px) {
   .survey__q { grid-template-columns: 1fr; gap: 16px; }
   .survey__err { grid-column: 1; }
